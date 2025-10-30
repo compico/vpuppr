@@ -4,7 +4,7 @@ extends Node3D
 var puppet_data: Puppet3DData = null
 
 var skeleton: Skeleton3D = null
-var _logger: Logger = null
+var _logger: Log = null
 
 #-----------------------------------------------------------------------------#
 # Builtin functions

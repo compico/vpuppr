@@ -7,7 +7,7 @@ signal data_received()
 ## List of all builtin trackers.
 enum Trackers {
 	NONE = 0,
-	
+
 	MEDIA_PIPE,
 	I_FACIAL_MOCAP,
 	VTUBE_STUDIO,

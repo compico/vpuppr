@@ -8,14 +8,14 @@ const UPDATE := &"update"
 
 var gui: Node = null
 
-var _logger: Logger = null
+var _logger: Log = null
 
 #-----------------------------------------------------------------------------#
 # Builtin functions
 #-----------------------------------------------------------------------------#
 
 func _init(window_name: StringName, p_gui: Node) -> void:
-	_logger = Logger.create("Popup::{window_name}".format({window_name = window_name}))
+	_logger = Log.create("Popup::{window_name}".format({window_name = window_name}))
 	
 	gui = p_gui
 	

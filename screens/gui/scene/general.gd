@@ -4,7 +4,7 @@ signal message_received(message: GUIMessage)
 
 const OPTION_KEY := &"puppet_data"
 
-var _logger := Logger.create("General")
+var _logger := Log.create("General")
 
 @onready
 var _enable_fly_camera := %EnableFlyCamera

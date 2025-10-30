@@ -1,10 +1,10 @@
 @tool
 extends EditorPlugin
 
-var exporter: EditorExportPlugin = preload("editor/exporter.gd").new()
-
 func _enter_tree() -> void:
-	add_export_plugin(exporter)
+	add_autoload_singleton("MediaPipeExternalFiles", "MediaPipeExternalFiles.gd")
+	add_autoload_singleton("GDMPAndroid", "GDMPAndroid.gd")
 
 func _exit_tree() -> void:
-	remove_export_plugin(exporter)
+	remove_autoload_singleton("MediaPipeExternalFiles")
+	remove_autoload_singleton("GDMPAndroid")

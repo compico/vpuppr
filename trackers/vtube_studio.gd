@@ -1,7 +1,7 @@
 class_name VTubeStudio
 extends AbstractTracker
 
-var _logger := Logger.create("VTubeStudio")
+var _logger := Log.create("VTubeStudio")
 
 var _data_request: PackedByteArray = []
 

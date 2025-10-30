@@ -31,7 +31,7 @@ var _panel: StyleBoxFlat = self.get_indexed("theme_override_styles/panel").dupli
 #-----------------------------------------------------------------------------#
 
 func _ready() -> void:
-	var logger := Logger.create("RunnerItem:_ready:{0}".format([data.name]))
+	var logger := Log.create("RunnerItem:_ready:{0}".format([data.name]))
 	if data == null:
 		logger.error("Data was null for RunnerItem {0}, aborting ready!".format([self]))
 		return
@@ -99,12 +99,12 @@ func init_preview(path: String) -> void:
 			# TODO (Tim Yuen) check if this returns null if loading fails
 			var image := Image.load_from_file(path)
 			if image == null:
-#				Logger.global(logger_id, "File not found %s" % path)
+#				Log.global(logger_id, "File not found %s" % path)
 				return
 			
 			_preview.texture = ImageTexture.create_from_image(image)
 		_:
-#			Logger.global(logger_id, "Unhandled file type %s" % path)
+#			Log.global(logger_id, "Unhandled file type %s" % path)
 			
 			var image := Image.create(64, 64, false, Image.FORMAT_RGB8)
 			_preview.texture = ImageTexture.create_from_image(image)

@@ -50,7 +50,7 @@ var _current_page: PageListing = null
 var split_percent_decimal: float = 0.15
 
 ## The logger. Initialized in [method _ready].
-var _logger: Logger = null
+var _logger: Log = null
 
 #-----------------------------------------------------------------------------#
 # Builtin functions
@@ -82,7 +82,7 @@ func _init() -> void:
 ## needs to be modified.[/b]
 func _ready() -> void:
 	if _logger == null:
-		_logger = Logger.create(String(name))
+		_logger = Log.create(String(name))
 	
 	var children := get_children()
 	if children.size() != 2:

@@ -14,7 +14,7 @@ const HOME_PATH := "res://screens/home/home.tscn"
 ## Spin animation name.
 const SPIN_ANIM := "spin"
 
-var _logger := Logger.create("Splash")
+var _logger := Log.create("Splash")
 
 @onready
 var _icon := %Icon
@@ -42,10 +42,6 @@ var _load_failures: int = 0
 ## Preallocated array for storing the load percentage.
 var _status := []
 
-#-----------------------------------------------------------------------------#
-# Builtin functions
-#-----------------------------------------------------------------------------#
-
 func _ready() -> void:
 	var args := LibVpuppr.parse_user_args()
 	# Quick sanity check. If this fails, then there's a bug with libvpuppr
@@ -53,20 +49,20 @@ func _ready() -> void:
 		printerr("Godot args was missing \"quiet\", this is a major bug! ")
 	if not args.has("verbose"):
 		printerr("Godot args was missing \"verbose\", this is a major bug! ")
-	
+
 	# TODO passing flags works, just force it on for now AFTER the sanity check
 	if OS.is_debug_build():
 		args["quiet"] = false
 		args["verbose"] = true
-	
+
 	if LibVpuppr.init_rust_log(args.get("quiet", false), args.get("verbose", false)) != OK:
 		_logger.error("Unable to initialize Rust logging, this is highly unexpected!")
-	
+
 	if args.get("max_fps", 0) != 0:
 		var max_fps: int = args["max_fps"]
 		_logger.info("\n---\nSetting max fps to {0}\n---\n".format([max_fps]))
 		Engine.max_fps = max_fps
-	
+
 	if args.get("has_command", false):
 		# TODO stub
 		pass
@@ -98,7 +94,7 @@ func _ready() -> void:
 		var st := get_tree()
 		while st.root.get_node("AM") == null:
 			await st.process_frame
-		
+
 		var metadata: Variant = Metadata.try_load()
 		if metadata == null:
 			_logger.error("Unable to load metadata!")
@@ -131,28 +127,20 @@ func _process(delta: float) -> void:
 			_:
 				_load_failures += 1
 				_logger.error("Unable to preload resource %s" % i)
+
 	
 	for i in loadables_completed:
 		_loadables_in_progress.erase(i)
-	
+
 	if _load_successes + _load_failures == _loadables_size:
 		_logger.debug("Switching to home screen")
-		
+
 		var home_scene: PackedScene = ResourceLoader.load_threaded_get(HOME_PATH)
 		var home: Node = home_scene.instantiate()
-		
 		var scene_tree := get_tree()
 		scene_tree.root.add_child(home)
 		scene_tree.current_scene = home
+
 		self.queue_free()
 	else:
 		_loading_bar.value = load_progress * 100.0
-
-#-----------------------------------------------------------------------------#
-# Private functions
-#-----------------------------------------------------------------------------#
-
-#-----------------------------------------------------------------------------#
-# Public functions
-#-----------------------------------------------------------------------------#
-

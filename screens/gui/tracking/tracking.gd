@@ -5,7 +5,7 @@ class ActiveTracker extends HBoxContainer:
 	
 	var tracker_name := ""
 	
-	func _init(p_parent_logger: Logger, p_tracker_name: String, p_tracker: AbstractTracker.Trackers) -> void:
+	func _init(p_parent_logger: Log, p_tracker_name: String, p_tracker: AbstractTracker.Trackers) -> void:
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tracker_name = p_tracker_name
 		
@@ -31,7 +31,7 @@ signal message_received(message: GUIMessage)
 const TREE_COL: int = 0
 const Trackers := AbstractTracker.Trackers
 
-var _logger := Logger.create("Tracking")
+var _logger := Log.create("Tracking")
 
 @onready
 var _active_trackers := %ActiveTrackers

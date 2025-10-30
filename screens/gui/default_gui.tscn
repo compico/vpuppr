@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://3y1n8ykhvy81"]
 
-[ext_resource type="Script" path="res://screens/gui/default_gui.gd" id="1_88bob"]
+[ext_resource type="Script" uid="uid://wgjwuynhpbol" path="res://screens/gui/default_gui.gd" id="1_88bob"]
 [ext_resource type="Theme" uid="uid://dbf0d25iqye5y" path="res://assets/main.theme" id="2_lsas8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jccpe"]
