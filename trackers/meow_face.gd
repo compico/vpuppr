@@ -1,7 +1,7 @@
 class_name MeowFace
 extends AbstractTracker
 
-var _logger := Logger.create("MeowFace")
+var _logger := Log.create("MeowFace")
 
 var _data_request: PackedByteArray = []
 

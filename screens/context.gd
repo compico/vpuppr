@@ -18,7 +18,7 @@ var model: Node = null
 
 var active_trackers := {}
 
-var _logger := Logger.create(String(NAME))
+var _logger := Log.create(String(NAME))
 
 #-----------------------------------------------------------------------------#
 # Builtin functions
@@ -29,55 +29,55 @@ func _init(p_runner_data: RunnerData) -> void:
 	var fail := func(text: String) -> void:
 		_logger.error(text)
 		loading_completed.emit(false)
-	
+
 	if p_runner_data == null:
 		fail.call("No runner data received, bailing out!")
 		return
 	
 	runner_data = p_runner_data
-	
+
 	const RUNNER := "runner"
 	const GUI := "gui"
 	const MODEL := "model"
-	
+
 	var r := {
 		RUNNER = null,
 		GUI = null,
 		MODEL = null
 	}
-	
+
 	var loading_thread := Thread.new()
 	loading_thread.start(func() -> Dictionary:
 		var try_load := func(path: String) -> Variant:
 			var res: Resource = load(path)
 			if res == null:
-				_logger.error("Unable to load resource {0}".format([path]))
+				printerr("Unable to load resource {0}".format([path]))
 				return null
 			
 			return res.new() if res is GDScript else res.instantiate()
-		
-		_logger.debug("runner")
+
+		print_debug("runner")
 		r.runner = try_load.call(runner_data.runner_path)
-		_logger.debug("gui")
+		print_debug("gui")
 		r.gui = try_load.call(runner_data.gui_path)
-		
+
 		var model_path := runner_data.model_path
 		# TODO glb/vrm load logic can probably be consolidated
 		match model_path.get_extension().to_lower():
 			"glb":
-				_logger.info("Loading glb")
-				
+				print("Loading glb")
+
 				var gltf := GLTFDocument.new()
 				var state := GLTFState.new()
 				
 				var err := gltf.append_from_file(model_path, state)
 				if err != OK:
-					_logger.error("Unable to load model from path {0}".format([model_path]))
+					printerr("Unable to load model from path {0}".format([model_path]))
 					return r
-				
+
 				var loaded_model: Node = gltf.generate_scene(state)
 				if loaded_model == null:
-					_logger.error("Failed to generate scene for model {0}".format([model_path]))
+					printerr("Failed to generate scene for model {0}".format([model_path]))
 					return r
 				
 				# TODO name changed
@@ -85,46 +85,51 @@ func _init(p_runner_data: RunnerData) -> void:
 				puppet.name = model_path.get_file()
 				puppet.puppet_data = runner_data.puppet_data
 				puppet.add_child(loaded_model)
-#
+
 				r.model = puppet
 			"vrm":
-				_logger.info("Loading vrm")
-				
+				print("Loading vrm")
+
 				var gltf := GLTFDocument.new()
 				var state := GLTFState.new()
-				
-				_logger.debug("append from file")
-				var err := gltf.append_from_file(model_path, state)
+
+				print_debug("append from file")
+
+				var err := gltf.append_from_file(
+					model_path,
+					state,
+					EditorSceneFormatImporter.IMPORT_GENERATE_TANGENT_ARRAYS
+				)
 				if err != OK:
-					_logger.error("Unable to load model from path {0}".format([model_path]))
+					printerr("Unable to load model from path {0}".format([model_path]))
 					return r
-				
-				_logger.debug("generate scene")
+
+				print_debug("generate scene")
 				var loaded_model: Node = gltf.generate_scene(state)
 				if loaded_model == null:
 					_logger.error("Failed to generate scene for model {0}".format([model_path]))
 					return r
-				
-				_logger.debug("VRMPuppet")
+
+				print_debug("VRMPuppet")
 				var puppet := VRMPuppet.new()
 				puppet.name = model_path.get_file()
 				puppet.puppet_data = runner_data.puppet_data
 				puppet.add_child(loaded_model)
-				
+
 				r.model = puppet
-				
-				_logger.info("Loaded vrm")
+
+				print("Loaded vrm")
 			"png":
-				_logger.debug("Loading png")
+				print_debug("Loading png")
 				# TODO stub
 				pass
 			_:
-				_logger.error("Unhandled file type for model {0}".format([model_path]))
+				print_debug("Unhandled file type for model {0}".format([model_path]))
 				return r
 		
 		return r
 	)
-	
+
 	var st: SceneTree = Engine.get_main_loop()
 	while loading_thread.is_alive():
 		await st.process_frame

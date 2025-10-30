@@ -9,7 +9,7 @@ const LICENSE_DIR := "res://licenses"
 #-----------------------------------------------------------------------------#
 
 func _ready() -> void:
-	_logger = Logger.create("Licenses")
+	_logger = Log.create("Licenses")
 	
 	var tree := %Tree
 	var pages := %Pages
@@ -66,7 +66,7 @@ func _create_license_gui(page_name: String, content: String) -> RichTextLabel:
 	return page
 
 func _create_logger() -> void:
-	_logger = Logger.create("Licenses")
+	_logger = Log.create("Licenses")
 
 #-----------------------------------------------------------------------------#
 # Public functions

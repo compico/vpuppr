@@ -19,22 +19,22 @@ var _expression_mappings := {}
 #-----------------------------------------------------------------------------#
 
 func _init() -> void:
-	_logger = Logger.create("VRMPuppet")
+	_logger = Log.create("VRMPuppet")
 
 func _ready() -> void:
-	_logger.debug("Starting ready")
+	print_debug("Starting ready")
 	
 	if puppet_data == null:
-		_logger.error("Puppet data was not set, bailing out early")
+		printerr("Puppet data was not set, bailing out early")
 		return
 
 	skeleton = _find_skeleton()
 	if skeleton == null:
-		_logger.error("Unable to find skeleton, bailing out early")
+		printerr("Unable to find skeleton, bailing out early")
 		return
 	_animation_player = _find_animation_player()
 	if _animation_player == null:
-		_logger.error("Unable to find animation player, bailing out early")
+		printerr("Unable to find animation player, bailing out early")
 		return
 
 	var ik_armature_names := {
@@ -53,7 +53,7 @@ func _ready() -> void:
 	_populate_and_modify_expression_mappings()
 	_setup_ik()
 
-	_logger.debug("Finished ready")
+	print_debug("Finished ready")
 
 #-----------------------------------------------------------------------------#
 # Private functions
@@ -96,13 +96,13 @@ func _create_ik_armature(armature_name: String, bone_name: String) -> void:
 func _populate_blend_shape_mappings() -> void:
 	for child in skeleton.get_children():
 		if not child is MeshInstance3D:
-			_logger.debug("Child {child_name} was not a MeshInstance3D, skipping".format({child_name = child.name}))
+			print_debug("Child {child_name} was not a MeshInstance3D, skipping".format({child_name = child.name}))
 			continue
 
 		var mi := child as MeshInstance3D
 		var mesh := mi.mesh
 		if not mesh is ArrayMesh:
-			_logger.error("{child_name}'s mesh was not an ArrayMesh, skipping".format({child_name = child.name}))
+			printerr("{child_name}'s mesh was not an ArrayMesh, skipping".format({child_name = child.name}))
 			continue
 
 		var arr_mesh := mesh as ArrayMesh
@@ -146,12 +146,12 @@ func _populate_and_modify_expression_mappings() -> void:
 
 			match track_type:
 				Animation.TYPE_ROTATION_3D:
-					_logger.debug("rotation tracks not yet handled")
+					print_debug("rotation tracks not yet handled")
 					continue
 				Animation.TYPE_BLEND_SHAPE:
 					morphs.append(morph_name)
 				_:
-					_logger.error("Trying to handle invalid track type {track_type}, this is a major".format({
+					printerr("Trying to handle invalid track type {track_type}, this is a major".format({
 						track_type = track_type
 					}))
 					continue

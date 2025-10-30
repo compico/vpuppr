@@ -30,7 +30,7 @@ extends HBoxContainer
 
 signal message_received(message: GUIMessage)
 
-var _logger := Logger.create("SettingsOption:{n}".format({n = name}))
+var _logger := Log.create("SettingsOption:{n}".format({n = name}))
 
 ## Value used for stepping if a child control supports stepping.
 @export

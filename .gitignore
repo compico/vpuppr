@@ -10,3 +10,4 @@ export/*
 **/*.glb
 **/*.vrm
 
+.vscode

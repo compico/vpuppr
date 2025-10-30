@@ -15,7 +15,7 @@ var _camera: RunnerCamera3D = $RunnerCamera3D
 var _main_light: DirectionalLight3D = $DirectionalLight3D
 
 ## The logger for the runner.
-var _logger := Logger.create("Runner3D")
+var _logger := Log.create("Runner3D")
 
 #-----------------------------------------------------------------------------#
 # Builtin functions

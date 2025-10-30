@@ -1,7 +1,7 @@
 class_name IFacialMocap
 extends AbstractTracker
 
-var _logger := Logger.create("iFacialMocap")
+var _logger := Log.create("iFacialMocap")
 
 var _socket: PacketPeerUDP = null
 var _thread: Thread = null

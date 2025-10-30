@@ -31,7 +31,7 @@ var _model_type := ModelType.NONE:
 				_advanced_options_toggle.button_pressed = true
 
 ## Logger for the new runner selector.
-var _logger := Logger.create("NewRunner")
+var _logger := Log.create("NewRunner")
 
 ## Name of the runner.
 @onready
@@ -302,4 +302,3 @@ func _validate_custom_runner_path(text: String) -> void:
 #-----------------------------------------------------------------------------#
 # Public functions
 #-----------------------------------------------------------------------------#
-

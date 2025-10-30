@@ -14,12 +14,14 @@ config/name="Virtual Puppet Project"
 run/main_scene="res://screens/splash.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="vpuppr"
-config/features=PackedStringArray("4.1", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://assets/icon.svg"
 
 [autoload]
 
 AM="*res://utils/app_manager.gd"
+MediaPipeExternalFiles="*res://addons/GDMP/MediaPipeExternalFiles.gd"
+GDMPAndroid="*res://addons/GDMP/GDMPAndroid.gd"
 
 [debug]
 
@@ -30,6 +32,10 @@ gdscript/warnings/static_called_on_instance=0
 window/size/viewport_width=1600
 window/size/viewport_height=900
 window/subwindows/embed_subwindows=false
+
+[dotnet]
+
+project/assembly_name="Virtual Puppet Project"
 
 [editor]
 

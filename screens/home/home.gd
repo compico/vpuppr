@@ -12,7 +12,7 @@ const SortDirection := {
 	"DESCENDING": "Descending"
 }
 
-var _logger := Logger.create("Home")
+var _logger := Log.create("Home")
 
 var _max_parallax_offset := Vector2(32.0, 18.0)
 
@@ -63,8 +63,8 @@ func _ready() -> void:
 	_logger.debug("starting ready!")
 	
 	_adapt_screen_size()
-	
-	var handle_popup_hide := func(node: Node) -> void:
+
+	var _handle_popup_hide := func(node: Node) -> void:
 		node.queue_free()
 	
 	%NewRunner.pressed.connect(func() -> void:
@@ -86,25 +86,26 @@ func _ready() -> void:
 		
 		_run_from_data(data)
 	)
-#	%Settings.pressed.connect(func() -> void:
-#		# Reuse the old settings popup
-#		if _settings_popup != null:
-#			_settings_popup.move_to_foreground()
-#			return
-#
-#		_settings_popup = Window.new()
-#		_settings_popup.title = "VPupPr Settings"
-#
-#		var settings := Settings.instantiate()
-#		_settings_popup.add_child(settings)
-#
-#		add_child(_settings_popup)
-#		_settings_popup.popup_centered_ratio(0.5)
-#
-#		var settings_hide := handle_popup_hide.bind(_settings_popup)
-#		_settings_popup.visibility_changed.connect(settings_hide)
-#		_settings_popup.close_requested.connect(settings_hide)
-#	)
+	## TODO make settings scnene
+	 #%Settings.pressed.connect(func() -> void:
+		# Reuse the old settings popup
+		# if _settings_popup != null:
+			# _settings_popup.move_to_foreground()
+			# return
+
+		# _settings_popup = Window.new()
+		# _settings_popup.title = "VPupPr Settings"
+
+		# var settings := Settings.instantiate()
+		# _settings_popup.add_child(settings)
+
+		# add_child(_settings_popup)
+		# _settings_popup.popup_centered_ratio(0.5)
+
+		# var settings_hide := handle_popup_hide.bind(_settings_popup)
+		# _settings_popup.visibility_changed.connect(settings_hide)
+		# _settings_popup.close_requested.connect(settings_hide)
+	 #)
 	var sort_direction: Button = %SortDirection
 	var sort_runners_popup: PopupMenu = %SortRunners.get_popup()
 	sort_runners_popup.index_pressed.connect(func(idx: int) -> void:
@@ -167,48 +168,40 @@ func _ready() -> void:
 		_last_last_sort_type = -1 if _last_last_sort_type != _last_sort_type else _last_sort_type
 		sort_runners_popup.index_pressed.emit(_last_sort_type)
 	)
-	
+
 	var init_runners_thread := Thread.new()
 	init_runners_thread.start(func() -> void:
 		var dir := DirAccess.open("user://")
 		if dir == null:
-			_logger.error("Unable to open user directory, save data won't be loaded")
+			var open_error := DirAccess.get_open_error()
+			if open_error != Error.OK:
+				printerr("error on open user directory: %d" %% open_error)
+			printerr("Unable to open user directory, save data won't be loaded")
 			return
-		
 		dir.list_dir_begin()
-		
 		var file_name := dir.get_next()
 		while not file_name.is_empty():
 			if dir.current_is_dir():
-				_logger.debug("Skipping directory {file_name}".format({file_name = file_name}))
-				
+				print_debug("Skipping directory {file_name}".format({file_name = file_name}))
 				file_name = dir.get_next()
 				continue
 			if not file_name.ends_with("tres"):
-				_logger.debug("Skipping file {file_name}".format({file_name = file_name}))
-				
+				print_debug("Skipping file {file_name}".format({file_name = file_name}))
 				file_name = dir.get_next()
 				continue
-			
 			var file_path := "user://{file_name}".format({file_name = file_name})
-			
-			_logger.debug("Trying to load {file_path}".format({file_path = file_path}))
-			
+			print_debug("Trying to load {file_path}".format({file_path = file_path}))
 			var runner_data: Resource = load(file_path)
 			if runner_data == null or not runner_data is RunnerData:
-				_logger.debug("Unable to load {file_path}, skipping".format({file_path = file_path}))
-				
+				print_debug("Unable to load {file_path}, skipping".format({file_path = file_path}))
 				file_name = dir.get_next()
 				continue
-			
-			_logger.debug("Loaded RunnerData from {file_path}".format({file_path = file_path}))
-			
-			_logger.debug("Creating runner item {data}".format({data = runner_data}))
+			print_debug("Loaded RunnerData from {file_path}".format({file_path = file_path}))
+			print_debug("Creating runner item {data}".format({data = runner_data}))
 			call_deferred(&"_create_runner_item", runner_data)
-			
 			file_name = dir.get_next()
 	)
-	
+
 	_runner_container.hide()
 	
 	var logo_anchor: Control = %LogoAnchor
@@ -275,7 +268,7 @@ func _ready() -> void:
 			await get_tree().process_frame
 		init_runners_thread.wait_to_finish()
 		init_runners_thread = null
-		
+
 		if _runners.get_child_count() < 1:
 			var import_model_placeholder := Button.new()
 			import_model_placeholder.text = "Import your first model!"
@@ -340,7 +333,7 @@ func _create_runner_item(data: RunnerData) -> void:
 func _run_from_data(data: RunnerData, runner_item: Control = null) -> void:
 	if runner_item != null:
 		runner_item.clicked.disconnect(_run_from_data)
-	
+
 	var context := await Context.new(data)
 	var success: Variant = await context.loading_completed
 	if runner_item != null and (not success is bool or success != true):
@@ -380,4 +373,3 @@ func _run_from_data(data: RunnerData, runner_item: Control = null) -> void:
 #-----------------------------------------------------------------------------#
 # Public functions
 #-----------------------------------------------------------------------------#
-

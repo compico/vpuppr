@@ -4,7 +4,7 @@ signal message_received(message: GUIMessage)
 
 const OPTION_KEY := &"common_options:environment_options"
 
-var _logger := Logger.create("Environment")
+var _logger := Log.create("Environment")
 
 @onready
 var _background_type := %BackgroundType

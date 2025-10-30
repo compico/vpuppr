@@ -34,7 +34,7 @@ const HelpMenu := {
 	LICENSES = "Licenses"
 }
 
-var _logger := Logger.create("DefaultGui")
+var _logger := Log.create("DefaultGui")
 
 var context: Context = null
 
@@ -71,7 +71,7 @@ func _ready() -> void:
 				get_tree().quit()
 				return
 	)
-	
+
 	var debug_menu := %Debug.get_popup() as PopupMenu
 	for val in DebugMenu.values():
 		match val:
@@ -84,7 +84,7 @@ func _ready() -> void:
 	debug_menu.index_pressed.connect(func(idx: int) -> void:
 		match debug_menu.get_item_text(idx):
 			DebugMenu.TERMINAL:
-				_logger.error("Not yet implemented!")
+				printerr("Not yet implemented!")
 				pass
 			DebugMenu.DEBUG_CHECKS:
 				var new_checked_state := not debug_menu.is_item_checked(idx)
@@ -92,7 +92,7 @@ func _ready() -> void:
 				debug_menu.set_item_checked(idx, new_checked_state)
 				AM.debug_mode = new_checked_state
 	)
-	
+
 	var help_menu := %Help.get_popup() as PopupMenu
 	for val in HelpMenu.values():
 		if val == SPACER:
@@ -119,10 +119,10 @@ func _ready() -> void:
 				popup.popup_centered_ratio(0.5)
 				return
 	)
-	
+
 	var h_split_container := $VBoxContainer/HSplitContainer
 	h_split_container.split_offset = get_viewport().size.x * 0.15
-	
+
 	for child in _side_bar.get_children():
 		if not child is Button:
 			_logger.error("Side bar item {item_name} was not a button, skipping".format({
@@ -149,23 +149,23 @@ func _handle_message_received(message: GUIMessage) -> void:
 	if message == null:
 		_logger.error("An error occurred while handling GUI message")
 		return
-	
+
 	match message.action:
 		GUIMessage.DATA_UPDATE:
-			var data = context.runner_data.get_indexed(message.key)
+			var data = context.runner_data.get_indexed(NodePath(message.key))
 			if data == null:
 				_logger.error("Tried to update invalid key {key}".format({key = message.key}))
 				return
-			
+
 			data.set_indexed(message.value.key, message.value.value)
 			
 			var split_key: PackedStringArray = message.key.split(":")
-			
+
 			match split_key[split_key.size() - 1]:
 				&"puppet_data":
 					context.model.update_from_config(context.runner_data.puppet_data)
 				&"environment_options":
-					context.runner.update_from_config()
+					context.runner.update_from_config(context.runner_data.common_options.environment_options)
 				_:
 					_logger.debug("Unhandled data update key for updating {key}".format({
 						key = split_key[split_key.size() -1]
