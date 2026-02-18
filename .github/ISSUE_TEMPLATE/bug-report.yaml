@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        *Chat on [Discord](https://discord.gg/6mcdWWBkrr) for a quicker response.*
+        *Issues can be written in Russian, but it is recommended to write in English for better understanding by other users.*
   - type: textarea
     id: description
     attributes:
