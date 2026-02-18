@@ -75,12 +75,12 @@ static func start(_data: Resource) -> AbstractTracker:
 	)
 	
 	r._clean_up_thread()
-	
-	r._start_thread = Thread.new()
-	r._start_thread.start(func() -> void:
-		r._camera_helper.start(MediaPipeCameraHelper.FACING_FRONT, Vector2(640, 480))
-	)
-	
+
+	# r._start_thread = Thread.new()
+	# r._start_thread.start(func() -> void:
+	r._camera_helper.start(MediaPipeCameraHelper.FACING_FRONT, Vector2(640, 480))
+	# )
+
 	return r
 
 func stop() -> Error:

@@ -181,7 +181,7 @@ func _setup_ik() -> Error:
 
 		ren_ik.armature_left_hand_target = ik_targets.left_hand.get_path()
 	if ik_targets.right_hand != null:
-		var target: Node3D= ik_targets.right_hand
+		var target: Node3D = ik_targets.right_hand
 		armature_targets.add_child(ik_targets.right_hand)
 		target.position.y = 0
 		target.rotation_degrees.x = 164
@@ -284,7 +284,7 @@ func handle_ifacial_mocap(raw_data: PackedByteArray) -> void:
 
 func handle_mediapipe(projection: Projection, blend_shapes: Array[MediaPipeCategory]) -> void:
 	var tx := Transform3D(projection.inverse())
-	
+
 	print("rotation")
 	ik_targets.head.call_deferred(
 		"set_rotation",
