@@ -8,6 +8,8 @@ The Godot 3 version is currently located on the `godot-3` branch.
 
 ## Status
 
+⚠️ Many features are incomplete or unstable.
+
 General:
 
 - [x] VRM model loading
@@ -30,7 +32,7 @@ Tracking
 
 Prerequisites:
 
-* Godot 4.1.x
+* Godot 4.5.0
 * Rust 1.70+
 * Python 3.8+ (any 3.x version is probably fine)
 
@@ -47,3 +49,10 @@ In order to build GDMP, follow the instructions in [that repo](https://github.co
 Please see [the document about contributing](CONTRIBUTING.md).
 
 Various technical documents are stored under the `docs` directory.
+
+### Uses
+
+This project uses:
+- MediaPipe (Apache 2.0 licensed) — https://github.com/google-ai-edge/mediapipe
+- Pretrained MediaPipe Face Landmarker model (`face_landmarker_v2_with_blendshapes.task`)
+  downloaded from https://storage.googleapis.com/mediapipe-models/
