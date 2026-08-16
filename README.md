@@ -10,6 +10,8 @@ The Godot 3 version is currently located on the `godot-3` branch.
 
 ⚠️ Many features are incomplete or unstable.
 
+Waiting for https://github.com/godotengine/godot/pull/108538
+
 General:
 
 - [x] VRM model loading
