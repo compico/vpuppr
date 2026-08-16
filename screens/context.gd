@@ -19,7 +19,7 @@ var model: Node = null
 var active_trackers := {}
 
 var _logger := Log.create(String(NAME))
-
+const MediaPipeTracker := preload("res://trackers/media_pipe.gd")
 #-----------------------------------------------------------------------------#
 # Builtin functions
 #-----------------------------------------------------------------------------#
@@ -150,10 +150,10 @@ func _init(p_runner_data: RunnerData) -> void:
 	if model == null:
 		fail.call("Failed to load model from {0}".format([runner_data.model_path]))
 		return
-	
+
 	runner.add_child(model)
 	gui.set("context", self)
-	
+
 	add_child(runner)
 	add_child(gui)
 	
@@ -165,10 +165,10 @@ func _ready() -> void:
 	if Context.singleton() == null:
 		_logger.error("An error occurred while verifying Context singleton, bailing out")
 		get_tree().change_scene_to_file("res://screens/home/home.tscn")
-	
+
 	model.update_from_config(runner_data.puppet_data)
 	runner.update_from_config(runner_data)
-	
+
 	_logger.debug("Ready!")
 
 func _exit_tree() -> void:
@@ -195,10 +195,10 @@ static func singleton() -> Context:
 	if found_contexts.size() > 1:
 		printerr("Too many Contexts were found while trying to get singleton, this is a major bug!")
 		return null
-	
+
 	return found_contexts.pop_back()
 
-func start_tracker(tracker: AbstractTracker.Trackers) -> Error:
+func start_tracker(tracker: AbstractTracker.Trackers, data: Variant = null) -> Error:
 	var tracker_name: String = AbstractTracker.Trackers.keys()[tracker]
 	
 	_logger.info("Starting tracker: {tracker}".format({tracker = tracker_name}))
@@ -225,7 +225,11 @@ func start_tracker(tracker: AbstractTracker.Trackers) -> Error:
 			
 			tracker_instance.data_received.connect(model.handle_vtube_studio)
 		AbstractTracker.Trackers.MEDIA_PIPE:
-			tracker_instance = MediaPipe.start(runner_data.common_options.mediapipe_options)
+			tracker_instance = MediaPipeTracker.start(
+				runner_data.common_options.mediapipe_options,
+				data
+			)
+
 			if tracker_instance == null:
 				_logger.error("Unable to start MediaPipe")
 				return ERR_CANT_CREATE

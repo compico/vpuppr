@@ -109,8 +109,6 @@ func _ready() -> void:
 		GLTFDocument.register_gltf_document_extension(preload("res://addons/vrm/1.0/VRMC_vrm.gd").new())
 	)
 
-	CameraServer
-
 	_logger.debug("Splash ready!")
 
 func _process(delta: float) -> void:

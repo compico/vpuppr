@@ -175,7 +175,7 @@ func _ready() -> void:
 		if dir == null:
 			var open_error := DirAccess.get_open_error()
 			if open_error != Error.OK:
-				printerr("error on open user directory: %d" %% open_error)
+				printerr("error on open user directory: %d" % % open_error)
 			printerr("Unable to open user directory, save data won't be loaded")
 			return
 		dir.list_dir_begin()

@@ -58,17 +58,44 @@ func _ready() -> void:
 				"Tracking GUI tried to process invalid GUI item, missing signal 'property_changed'"
 			)
 			continue
-		
-		child.started.connect(func(tracker: Trackers) -> void:
-			# TODO you-win (nov 19 2023): setting this field here is not good
+
+		child.started.connect(func(tracker: Trackers, data: Variant) -> void:
 			match child.start.text:
 				"Start":
-					message_received.emit(GUIMessage.new(self, GUIMessage.TRACKER_START, tracker))
+					var d: Variant = null
+
+					if tracker == Trackers.MEDIA_PIPE:
+						d = {
+							"camera_feed": child.get_camera_feed(),
+							"camera_format": child.get_camera_format(),
+						}
+
+					message_received.emit(
+						GUIMessage.new(
+							self,
+							GUIMessage.TRACKER_START,
+							tracker,
+							data
+						)
+					)
+
 					child.start.text = "Stop"
+
 				"Stop":
-					message_received.emit(GUIMessage.new(self, GUIMessage.TRACKER_STOP, tracker))
+					message_received.emit(
+						GUIMessage.new(
+							self,
+							GUIMessage.TRACKER_STOP,
+							tracker
+						)
+					)
+
+					if tracker == Trackers.MEDIA_PIPE:
+						child.stop_camera_viewport()
+
 					child.start.text = "Start"
 		)
+
 		child.property_changed.connect(func(tracker: Trackers, key: String, value: Variant) -> void:
 			var option_name := "common_options:{v}"
 			match tracker:

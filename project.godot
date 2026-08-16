@@ -8,20 +8,25 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Virtual Puppet Project"
 run/main_scene="res://screens/splash.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="vpuppr"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/image="uid://du51kqu77gnem"
 config/icon="res://assets/icon.svg"
 
 [autoload]
 
 AM="*res://utils/app_manager.gd"
-MediaPipeExternalFiles="*res://addons/GDMP/MediaPipeExternalFiles.gd"
-GDMPAndroid="*res://addons/GDMP/GDMPAndroid.gd"
+MediaPipeExternalFiles="*uid://b6l4tai4iueuh"
+GDMPAndroid="*uid://cutwtbb5qmani"
 
 [debug]
 
@@ -43,7 +48,7 @@ script/templates_search_path="res://script-templates"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GDMP/plugin.cfg", "res://addons/Godot-MToon-Shader/plugin.cfg", "res://addons/vrm/plugin.cfg")
+enabled=PackedStringArray("res://addons/CameraServerExtension/plugin.cfg", "res://addons/GDMP/plugin.cfg", "res://addons/Godot-MToon-Shader/plugin.cfg", "res://addons/vrm/plugin.cfg")
 
 [filesystem]
 

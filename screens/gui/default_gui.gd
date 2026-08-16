@@ -168,10 +168,10 @@ func _handle_message_received(message: GUIMessage) -> void:
 					context.runner.update_from_config(context.runner_data.common_options.environment_options)
 				_:
 					_logger.debug("Unhandled data update key for updating {key}".format({
-						key = split_key[split_key.size() -1]
+						key = split_key[split_key.size() - 1]
 					}))
 		GUIMessage.TRACKER_START:
-			context.start_tracker(message.key)
+			context.start_tracker(message.key, message.value)
 			message.caller.update(context)
 		GUIMessage.TRACKER_STOP:
 			context.stop_tracker(message.key)

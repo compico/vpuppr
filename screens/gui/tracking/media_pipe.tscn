@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dftm3gsyqsr2d"]
+[gd_scene format=3 uid="uid://dftm3gsyqsr2d"]
 
-[ext_resource type="Script" path="res://screens/gui/tracking/media_pipe.gd" id="1_fck51"]
+[ext_resource type="Script" uid="uid://xle37y5rvcna" path="res://screens/gui/tracking/media_pipe.gd" id="1_fck51"]
 
-[node name="MediaPipe" type="VBoxContainer"]
+[node name="MediaPipe" type="VBoxContainer" unique_id=2132658832]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,14 +11,25 @@ grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("1_fck51")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2043442856]
 layout_mode = 2
 focus_mode = 2
 text = "Start Media Pipe tracking."
 fit_content = true
 selection_enabled = true
 
-[node name="Start" type="Button" parent="."]
+[node name="FeedSelect" type="OptionButton" parent="." unique_id=984573224]
+layout_mode = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "Camera not found"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+
+[node name="FormatSelect" type="OptionButton" parent="." unique_id=246650627]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="." unique_id=452338197]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Start"

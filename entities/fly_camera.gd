@@ -48,11 +48,11 @@ func _physics_process(delta: float) -> void:
 		input.y -= 1
 	if Input.is_key_pressed(KEY_E):
 		input.y += 1
-	
+
 	input = (input.normalized() * delta * SPEED)
 	if Input.is_key_pressed(KEY_SHIFT):
 		input *= SHIFT_MULTI
-	
+
 	translate(input)
 
 #-----------------------------------------------------------------------------#

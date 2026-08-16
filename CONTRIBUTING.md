@@ -30,26 +30,26 @@ maintainers have time or PRs are raised by contributors.
 When opening a PR, make sure the following items are present/followed:
 
 - [ ] A commit message that explains what changes are being made. PRs that fall under `BAD` and `TERRIBLE` will be rejected
-    - `GREAT`:
-    ```
-    Add mediapipe tracking.
+	- `GREAT`:
+	```
+	Add mediapipe tracking.
 
-    Adds mediapipe tracker and associated tracking logic for 3d models. Tests have been added to cover all cases.
+	Adds mediapipe tracker and associated tracking logic for 3d models. Tests have been added to cover all cases.
 
-    Resolves issue #123.
-    ```
-    - `GOOD`: "Add mediapipe tracker, add tracking logic for 3d models"
-    - `BAD`: "mediapipe"
-    - `TERRIBLE`: "some changes"
+	Resolves issue #123.
+	```
+	- `GOOD`: "Add mediapipe tracker, add tracking logic for 3d models"
+	- `BAD`: "mediapipe"
+	- `TERRIBLE`: "some changes"
 - [ ] [Squash commits](https://git-scm.com/docs/git-rebase#_interactive_mode)
-    - Example for squashing the last 5 commits: `git rebase -i HEAD~5`
+	- Example for squashing the last 5 commits: `git rebase -i HEAD~5`
 - [ ] The PR only implements 1 feature
-    - If multiple features are being worked on, please submit multiple PRs so that PRs can be tracked
+	- If multiple features are being worked on, please submit multiple PRs so that PRs can be tracked
 - [ ] Test your changes
-    - This item is here because untested PRs have been submitted before :)
+	- This item is here because untested PRs have been submitted before :)
 - [ ] Make sure the PR touches as few files as possible
 - [ ] Make sure the PR follows the code style of the existing code
-    - Refer to the [development guidelines](docs/DEVELOPMENT_GUIDELINES.md) for further information
+	- Refer to the [development guidelines](docs/DEVELOPMENT_GUIDELINES.md) for further information
 
 ## Communicating with Developers
 

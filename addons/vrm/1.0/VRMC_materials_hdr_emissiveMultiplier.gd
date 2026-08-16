@@ -22,6 +22,8 @@ func _import_post(state, root):
 			elif vrmc_emissive.has("emissiveMultiplier"):
 				material.emission_energy_multiplier = vrmc_emissive["emissiveMultiplier"]
 
+	return OK
+
 
 func _export(state: GLTFState, extensions = PackedStringArray()) -> Error:
 	if extensions.has("VRMC_materials_hdr_emissiveMultiplier") or extensions.has("KHR_materials_emissive_strength"):
@@ -43,3 +45,5 @@ func _export_post(state: GLTFState):
 				json_material["extensions"]["KHR_materials_emissive_strength"] = {
 					"emissiveStrength": material.emission_energy_multiplier,
 				}
+
+	return OK
